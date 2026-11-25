@@ -1,0 +1,11 @@
+mutation GenerateQuiz {
+  generateQuiz {
+    id
+    question
+    optionA
+    optionB
+    optionC
+    optionD
+    correctAnswer
+  }
+}

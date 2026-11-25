@@ -1,0 +1,11 @@
+query GetLessons($teacherId: ID!) {
+  lessons(teacherId: $teacherId) {
+    id
+    teacherId
+    title
+    description
+    type
+    label
+    url
+  }
+}

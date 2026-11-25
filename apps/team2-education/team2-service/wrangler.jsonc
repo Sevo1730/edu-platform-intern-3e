@@ -1,0 +1,15 @@
+{
+  "name": "team2-education",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "education-db",
+      "database_id": "bdafa81d-4a48-455d-ae52-e0254e05e8fd",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

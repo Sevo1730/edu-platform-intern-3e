@@ -1,0 +1,58 @@
+{
+  "name": "team2-web",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/team2-education/team2-web/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "apps/team2-education/team2-web"
+      },
+      "configurations": {
+        "development": {
+          "outputPath": "apps/team2-education/team2-web"
+        },
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "team2-web:build",
+        "dev": true,
+        "port": 3004
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "team2-web:build:development",
+          "dev": true
+        },
+        "production": {
+          "buildTarget": "team2-web:build:production",
+          "dev": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/team2-education/team2-web/**/*.{ts,tsx}"]
+      }
+    },
+    "codegen": {
+      "//": "Introspect the team2-service GraphQL endpoint and generate typed client docs/hooks into src/gql. Scans all .graphql files and inline graphql() calls under src/.",
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "graphql-codegen --config apps/team2-education/team2-web/codegen.ts"
+        ]
+      }
+    }
+  }
+}

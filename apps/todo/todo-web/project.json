@@ -1,0 +1,58 @@
+{
+  "name": "todo-web",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/todo/todo-web/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "apps/todo/todo-web"
+      },
+      "configurations": {
+        "development": {
+          "outputPath": "apps/todo/todo-web"
+        },
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "todo-web:build",
+        "dev": true,
+        "port": 3002
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "todo-web:build:development",
+          "dev": true
+        },
+        "production": {
+          "buildTarget": "todo-web:build:production",
+          "dev": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/todo/todo-web/**/*.{ts,tsx}"]
+      }
+    },
+    "codegen": {
+      "//": "Introspect the deployed todo-service GraphQL endpoint and generate typed client docs/hooks into src/gql. Scans all .graphql files and inline graphql() calls under src/.",
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "graphql-codegen --config apps/todo/todo-web/codegen.ts"
+        ]
+      }
+    }
+  }
+}

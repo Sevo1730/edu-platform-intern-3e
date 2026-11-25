@@ -1,0 +1,8 @@
+mutation AddTodo($title: String!, $userId: ID!) {
+  addTodo(title: $title, userId: $userId) {
+    id
+    title
+    completed
+    userId
+  }
+}

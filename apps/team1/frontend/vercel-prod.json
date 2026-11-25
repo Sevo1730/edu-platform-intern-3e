@@ -1,0 +1,10 @@
+{
+  "projectId": "prj_xeZ8ROZejo5YNMxbT2IXb48dtzAT",
+  "orgId": "team_qt6NtGpa83K3ZM6MUdlc3MYi",
+  "settings": {
+    "framework": "nextjs",
+    "installCommand": "yarn --immutable",
+    "buildCommand": "nx build --skip-nx-cache team1-frontend",
+    "outputDirectory": "apps/team1/frontend/.next"
+  }
+}

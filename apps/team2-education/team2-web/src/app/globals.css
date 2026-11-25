@@ -1,0 +1,84 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Legacy vars kept for compatibility */
+    --navy:      #1A1A2E;
+    --navy-light:#1A3468;
+    --cream:     #F8FAFF;
+    --cream-dark:#EEF4FF;
+    --border:    #E8F0FF;
+    --teal:      #1D9E75;
+    --blue:      #2D8CFF;
+    --muted:     #7A90C0;
+    --subtle:    #5A6A8A;
+
+    /* ── Theme tokens (light default) ── */
+    --c-bg:            #f8fafc;
+    --c-surface:       #ffffff;
+    --c-card:          #ffffff;
+    --c-input:         #f1f5f9;
+    --c-border:        #e2e8f0;
+    --c-border-strong: #cbd5e1;
+    --c-divider:       #e2e8f0;
+    --c-subtle:        rgba(0,0,0,0.03);
+    --c-hover:         #f0f4ff;
+    --c-text:          #0f172a;
+    --c-text-muted:    #64748b;
+    --c-text-2:        #475569;
+    --c-text-dim:      #94a3b8;
+    --c-placeholder:   #94a3b8;
+    --c-scrollbar:     #cbd5e1;
+    --c-chat-other:    #f1f5f9;
+    --c-progress-track:rgba(0,0,0,0.06);
+    --c-row-hover:     #fafafa;
+    --c-header:        #ffffff;
+    --c-header-border: #e2e8f0;
+    --c-header-text:   #0f172a;
+    --c-chip:          #f1f5f9;
+  }
+
+  [data-theme="dark"] {
+    --c-bg:            #0d0d1f;
+    --c-surface:       #12122b;
+    --c-card:          #1a1a2e;
+    --c-input:         #0f0f1e;
+    --c-border:        rgba(255,255,255,0.07);
+    --c-border-strong: rgba(255,255,255,0.1);
+    --c-divider:       rgba(255,255,255,0.06);
+    --c-subtle:        rgba(255,255,255,0.04);
+    --c-hover:         rgba(255,255,255,0.05);
+    --c-text:          #f1f5f9;
+    --c-text-muted:    rgba(255,255,255,0.4);
+    --c-text-2:        rgba(255,255,255,0.55);
+    --c-text-dim:      rgba(255,255,255,0.25);
+    --c-placeholder:   rgba(255,255,255,0.25);
+    --c-scrollbar:     rgba(255,255,255,0.08);
+    --c-chat-other:    #1a1a2e;
+    --c-progress-track:rgba(255,255,255,0.08);
+    --c-row-hover:     rgba(255,255,255,0.03);
+    --c-header:        #1a1a2e;
+    --c-header-border: rgba(255,255,255,0.06);
+    --c-header-text:   #ffffff;
+    --c-chip:          rgba(255,255,255,0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  body {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: var(--c-scrollbar); border-radius: 3px; }
+}

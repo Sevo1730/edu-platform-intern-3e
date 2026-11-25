@@ -1,0 +1,10 @@
+{
+  "projectId": "prj_ONaZEZqRwVPzwSEDnvP17h8T3U0v",
+  "orgId": "team_O9Os0FOFRXjufLfT5SzWYn2B",
+  "settings": {
+    "framework": "nextjs",
+    "installCommand": "yarn --immutable",
+    "buildCommand": "cd apps/team2/frontend && npx prisma migrate deploy && cd ../../../ && nx build --skip-nx-cache team2-frontend",
+    "outputDirectory": "apps/team2/frontend/.next"
+  }
+}

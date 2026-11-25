@@ -1,0 +1,8 @@
+mutation AddLesson($teacherId: ID!, $title: String!, $description: String!, $type: String!, $label: String!, $url: String!) {
+  addLesson(teacherId: $teacherId, title: $title, description: $description, type: $type, label: $label, url: $url) {
+    id
+    title
+    type
+    url
+  }
+}

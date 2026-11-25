@@ -1,0 +1,24 @@
+{
+  "name": "@intern-3e/todo-service",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@graphql-tools/merge": "^9.0.0",
+    "@graphql-tools/schema": "^10.0.32",
+    "graphql": "^16.13.2",
+    "next": "~16.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "0.34.5",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "start": "next start"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.33.1",
+    "@vitejs/plugin-rsc": "^0.5.24",
+    "wrangler": "^4.84.1"
+  }
+}

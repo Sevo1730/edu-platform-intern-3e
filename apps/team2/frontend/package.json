@@ -1,0 +1,25 @@
+{
+  "name": "@intern-3e/team2-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "prisma": {
+    "seed": "ts-node --project tsconfig.seed.json prisma/seed.ts"
+  },
+  "scripts": {
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.2.0",
+    "@prisma/client": "5",
+    "next": "~16.0.1",
+    "pusher": "^5.3.3",
+    "pusher-js": "^8.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prisma": "5",
+    "ts-node": "^10.9.2"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "team2-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "codegen": "graphql-codegen --config src/codegen.ts",
+    "deploy": "npx cross-env NEXT_PRIVATE_STANDALONE=true NEXT_PRIVATE_OUTPUT_TRACE_ROOT=. next build && npx opennextjs-cloudflare build --skipNextBuild && npx wrangler deploy"
+  },
+  "dependencies": {
+    "@apollo/client": "^3.10.4",
+    "@apollo/experimental-nextjs-app-support": "^0.11.2",
+    "@clerk/nextjs": "^7.2.8",
+    "@uploadthing/react": "^7.3.3",
+    "graphql": "^16.8.1",
+    "next": "~15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "uploadthing": "^7.7.4"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/client-preset": "^4.3.2",
+    "@graphql-codegen/typescript": "^4.0.7",
+    "@graphql-codegen/typescript-operations": "^4.2.1",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.0",
+    "@opennextjs/cloudflare": "^1.19.5",
+    "@types/node": "^20.12.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^9.8.0",
+    "eslint-config-next": "^16.0.1",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5"
+  }
+}

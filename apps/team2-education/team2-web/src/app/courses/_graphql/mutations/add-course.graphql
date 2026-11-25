@@ -1,0 +1,8 @@
+mutation AddCourse($title: String!, $description: String!) {
+  addCourse(title: $title, description: $description) {
+    id
+    title
+    description
+    published
+  }
+}

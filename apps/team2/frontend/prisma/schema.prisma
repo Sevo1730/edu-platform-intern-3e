@@ -1,0 +1,349 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {                                                                                                                                                               
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────
+// COMMUNITY (created by Boss)
+// Boss signs up → a Community is created → invite code is generated
+// Employees enter the code → they join this community
+// ─────────────────────────────────────────
+model Community {
+  id         String   @id @default(cuid())
+  name       String
+  inviteCode String   @unique // boss shares this code with employees
+  bossId     String   @unique // one boss per community
+  createdAt  DateTime @default(now())
+
+  boss       User     @relation("BossCommunity", fields: [bossId], references: [id])
+  members    User[]   @relation("CommunityMembers") // all employees in this community
+}
+
+// ─────────────────────────────────────────
+// USER
+// ─────────────────────────────────────────
+model User {
+  id          String   @id @default(cuid())
+  clerkId     String?  @unique
+  username    String   @unique
+  email       String   @unique
+  password    String?
+  department  String?
+  xp          Int      @default(0)
+  coins       Int      @default(0)
+  role        Role     @default(EMPLOYEE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Community relations
+  ownedCommunity  Community?  @relation("BossCommunity")   // only if role = BOSS
+  community       Community?  @relation("CommunityMembers", fields: [communityId], references: [id])
+  communityId     String?     // null until employee enters invite code
+
+  // Game & profile data
+  character     Character?
+  game1Stats    Game1Stats?
+  game2Stats    Game2Stats?
+  game3Stats    Game3Stats?
+  relaxingStats RelaxingGameStats?
+  dailyTasks    DailyTask[]
+  avatars       UserAvatar[]
+
+  // Stats between community members
+  statsAsUser   MemberStats[]   @relation("StatsUser")
+  statsAsFriend MemberStats[]   @relation("StatsFriend")
+
+  // Competitive game sessions
+  gameSessions  SessionPlayer[]
+  leaderboard   Leaderboard[]
+  game2Leaderboard Game2Leaderboard[]
+}
+
+enum Role {
+  BOSS
+  EMPLOYEE
+}
+
+// ─────────────────────────────────────────
+// MEMBER STATS (Friends page)
+// Tracks stats between two users in the same community
+// e.g. wins, losses, games played together
+// ─────────────────────────────────────────
+model MemberStats {
+  id       String @id @default(cuid())
+  userId   String
+  friendId String
+  wins     Int    @default(0)
+  losses   Int    @default(0)
+
+  user     User   @relation("StatsUser", fields: [userId], references: [id])
+  friend   User   @relation("StatsFriend", fields: [friendId], references: [id])
+
+  gamesPlayedTogether GamesPlayedTogether[]
+
+  @@unique([userId, friendId])
+}
+
+// Games played together between two members
+model GamesPlayedTogether {
+  id            String      @id @default(cuid())
+  memberStatsId String
+  gameId        String      // "typeracer", "space-shooter", "turbo-racing", "zen-puzzle"
+  count         Int         @default(0)
+
+  memberStats   MemberStats @relation(fields: [memberStatsId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// CHARACTER
+// ─────────────────────────────────────────
+model Character {
+  id     String @id @default(cuid())
+  name   String
+  level  Int    @default(1)
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// AVATARS
+// ─────────────────────────────────────────
+model Avatar {
+  id          String       @id @default(cuid())
+  name        String
+  description String
+  emoji       String
+  price       Int          @default(0)
+  rarity      Rarity       @default(COMMON)
+  userAvatars UserAvatar[]
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+model UserAvatar {
+  id       String   @id @default(cuid())
+  userId   String
+  avatarId String
+  isActive Boolean  @default(false)
+  ownedAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  avatar   Avatar   @relation(fields: [avatarId], references: [id])
+
+  @@unique([userId, avatarId])
+}
+
+// ─────────────────────────────────────────
+// GAME STATS
+// ─────────────────────────────────────────
+model Game1Stats {
+  id             String @id @default(cuid())
+  timeSpend      Int    @default(0)
+  xp             Int    @default(0)
+  coins          Int    @default(0)
+  progress       Int    @default(0)
+  racesCompleted Int    @default(0)
+  racesWon       Int    @default(0)
+  bestWpm        Int    @default(0)
+  userId         String @unique
+  user           User   @relation(fields: [userId], references: [id])
+}
+
+model Game2Stats {
+  id             String @id @default(cuid())
+  timeSpend      Int    @default(0)
+  xp             Int    @default(0)
+  coins          Int    @default(0)
+  progress       Int    @default(0)
+  enemiesKilled  Int    @default(0)
+  bestScore      Int    @default(0)
+  gamesCompleted Int    @default(0)
+  userId         String @unique
+  user           User   @relation(fields: [userId], references: [id])
+}
+
+model Game3Stats {
+  id             String @id @default(cuid())
+  timeSpend      Int    @default(0)
+  xp             Int    @default(0)
+  coins          Int    @default(0)
+  progress       Int    @default(0)
+  racesCompleted Int    @default(0)
+  racesWon       Int    @default(0)
+  bestFinishTime Int    @default(0)
+  userId         String @unique
+  user           User   @relation(fields: [userId], references: [id])
+}
+
+model RelaxingGameStats {
+  id             String  @id @default(cuid())
+  timeSpend      Int     @default(0)
+  xp             Int     @default(0)
+  coins          Int     @default(0)
+  progress       Int     @default(0)
+  sessionsPlayed Int     @default(0)
+  music          String?
+  zurag          String?
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// TASK TEMPLATES (pool of all tasks)
+// Written by colleagues, randomly assigned daily
+// ─────────────────────────────────────────
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model TaskTemplate {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  gameId      String     // "typeracer" | "space-shooter" | "turbo-racing" | "zen-puzzle"
+  icon        String
+  difficulty  Difficulty
+  condition   String     // "races_won" | "enemies_killed" | "best_wpm" | "time_played" | "games_completed"
+  target      Int        // the number to reach
+  xpReward    Int
+  coinReward  Int
+  duration    Int        // hours until expiry (easy=24, medium=48, hard=72)
+
+  dailyTasks  DailyTask[]
+}
+
+// ─────────────────────────────────────────
+// DAILY TASKS (assigned to user from template pool)
+// ─────────────────────────────────────────
+model DailyTask {
+  id            String       @id @default(cuid())
+  userId        String
+  templateId    String
+  completed     Boolean      @default(false)
+  progress      Int          @default(0)
+  baselineValue Int          @default(0)
+  assignedAt    DateTime     @default(now())
+  expiresAt     DateTime
+
+  user          User         @relation(fields: [userId], references: [id])
+  template      TaskTemplate @relation(fields: [templateId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// GAME SESSION (WebSocket competitive games)
+// Created when a match starts, closed when it ends
+// Covers: TypeRacer + Turbo Racing
+// ─────────────────────────────────────────
+model GameSession {
+  id          String        @id @default(cuid())
+  inviteCode  String        @unique  // 6-char room code
+  gameType    GameType      // TYPERACER or RACING
+  status      SessionStatus @default(WAITING)
+  wordSource  String?       // which word file to use (synced across players)
+  maxPlayers  Int           @default(5)
+  createdAt   DateTime      @default(now())
+  startedAt   DateTime?     // when all players joined and game began
+  endedAt     DateTime?     // when game finished
+
+  players     SessionPlayer[]
+  leaderboard Leaderboard[]
+}
+
+enum GameType {
+  TYPERACER
+  RACING
+  SPACE_SHOOTER
+}
+
+enum SessionStatus {
+  WAITING    // room created, waiting for players to join
+  ACTIVE     // game is running (websocket connected)
+  FINISHED   // game ended, results saved
+  CANCELLED  // not enough players joined
+}
+
+// ─────────────────────────────────────────
+// SESSION PLAYER
+// Each user in a game session
+// ─────────────────────────────────────────
+model SessionPlayer {
+  id          String      @id @default(cuid())
+  sessionId   String
+  userId      String?     // optional — null for guest players
+  guestName   String?     // display name for guest players
+  guestToken  String      @default(cuid())  // unique token stored in localStorage
+
+  isReady     Boolean     @default(false)
+  joinedAt    DateTime    @default(now())
+
+  // TypeRacer specific
+  wpm         Int?
+  accuracy    Float?
+
+  // Racing specific
+  finishTime  Int?
+  position    Int?
+
+  rank        Int?
+  xpEarned    Int         @default(0)
+  coinsEarned Int         @default(0)
+
+  session     GameSession @relation(fields: [sessionId], references: [id])
+  user        User?       @relation(fields: [userId], references: [id])
+
+  @@unique([sessionId, guestToken])
+}
+
+// ─────────────────────────────────────────
+// LEADERBOARD
+// Top scores per game type, per community
+// Updated after every session finishes
+// ─────────────────────────────────────────
+model Leaderboard {
+  id          String    @id @default(cuid())
+  gameType    GameType
+  userId      String
+  communityId String    // leaderboard is per community
+  score       Int       // wpm for TypeRacer, best finish time for Racing
+  sessionId   String    // which session this score came from
+  createdAt   DateTime  @default(now())
+
+  user        User        @relation(fields: [userId], references: [id])
+  session     GameSession @relation(fields: [sessionId], references: [id])
+
+  @@unique([gameType, userId, communityId]) // one best score per user per game per community
+}
+
+// ─────────────────────────────────────────
+// GAME 2 LEADERBOARD
+// Space Shooter top scores
+// ─────────────────────────────────────────
+model Game2Leaderboard {
+  id        String   @id @default(cuid())
+  playerName String  // Can be different from username
+  score     Int
+  wave      Int
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([score])
+  @@index([createdAt])
+}

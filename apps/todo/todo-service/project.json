@@ -1,0 +1,104 @@
+{
+  "name": "todo-service",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/todo/todo-service/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "//": "Build Next.js app via vinext (CF Pages-compatible adapter). Outputs .vinext + .vercel/output/static.",
+      "cache": true,
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/.vinext"],
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx --no-install vinext build"
+      }
+    },
+    "serve": {
+      "//": "Local dev server via vinext (Next.js dev mode with CF runtime).",
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx --no-install vinext dev"
+      }
+    },
+    "lint": {
+      "//": "ESLint over all .ts/.tsx files in this project.",
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/todo/todo-service/**/*.{ts,tsx}"]
+      }
+    },
+    "drizzle:generate": {
+      "//": "Generate Drizzle SQL migration files from schema changes. Outputs to ./drizzle. Needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_DATABASE_ID + CLOUDFLARE_API_TOKEN env vars.",
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "npx drizzle-kit generate --config=apps/todo/todo-service/drizzle.config.ts"
+        ]
+      }
+    },
+    "drizzle:studio": {
+      "//": "Launch Drizzle Studio web UI to browse/edit D1 data. Needs same env vars as drizzle:generate.",
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "npx drizzle-kit studio --port 3005 --verbose --config=apps/todo/todo-service/drizzle.config.ts"
+        ]
+      }
+    },
+    "codegen": {
+      "//": "Generate TypeScript types + resolver typings from live GraphQL endpoint. Server must be running on port 3001.",
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "graphql-codegen --config ./apps/todo/todo-service/graphql-codegen.yml"
+        ]
+      }
+    },
+    "preview": {
+      "//": "Run built output locally on Cloudflare Pages runtime (wrangler emulator). Build first.",
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx wrangler pages dev .vercel/output/static"
+      }
+    },
+    "deploy-prod": {
+      "//": "Deploy built Worker (dist/server) to Cloudflare. Build first.",
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "cwd": "apps/todo/todo-service/dist/server",
+        "command": "npx wrangler deploy"
+      }
+    },
+    "db:push": {
+      "//": "Apply pending D1 migrations from ./migrations to remote DB. Use after creating new migration files.",
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx wrangler d1 migrations apply todo-service-db --remote"
+      }
+    },
+    "db:pull": {
+      "//": "Export current remote D1 schema to ./migrations/schema.sql. Use to snapshot prod schema locally.",
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx wrangler d1 export todo-service-db --remote --output=./migrations/schema.sql"
+      }
+    },
+    "db:migrate": {
+      "//": "Create a new empty migration file under ./migrations. Edit the generated .sql then run db:push.",
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/todo/todo-service",
+        "command": "npx wrangler d1 migrations create todo-service-db"
+      }
+    }
+  }
+}
