@@ -1,6 +1,6 @@
 # 🎓 Intern 3E — Education Platform (Nx Monorepo)
 
-A team monorepo from the **Pinecone Academy internship (3E)**. Several teams built apps side by side in one Nx workspace; the main product is an online education platform with student and teacher roles.
+**Team 2**'s work from the **Pinecone Academy internship (3E)** Nx monorepo: an online education platform with student and teacher roles. Other teams' apps were removed from this copy.
 
 ## ✨ Highlights (team2-education)
 - 👩‍🎓 Student & 👨‍🏫 teacher dashboards
@@ -17,14 +17,12 @@ Nx · Next.js · TypeScript · Tailwind · GraphQL (Apollo) · Supabase · Prism
 apps/
   team2-education/   # team2-web (Next.js) + team2-service (GraphQL)
   team2/             # team2 frontend
-  team1*, team3*     # other teams' apps
-  todo, sample, example
 ```
 
 ## 🚀 Getting Started
 ```bash
 npm install
-npx nx dev team2-web          # see `npx nx show projects` for all apps
+npx nx dev team2-web
 ```
 Create `.env.local` files with your own keys (DATABASE_URL, Clerk, Supabase, Liveblocks).
 

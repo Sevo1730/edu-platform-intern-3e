@@ -119,8 +119,6 @@
     "wrangler": "^4.65.0"
   },
   "workspaces": [
-    "apps/*",
-    "apps/todo/*",
-    "apps/team1-education/*"
+    "apps/*"
   ]
 }

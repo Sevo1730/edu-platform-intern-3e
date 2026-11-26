@@ -1,9 +1,0 @@
-CREATE TABLE IF NOT EXISTS trees (
-  id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  student_id TEXT NOT NULL UNIQUE,
-  level INTEGER DEFAULT -1,
-  experience INTEGER DEFAULT 0,
-  created_at INTEGER,
-  updated_at INTEGER,
-  FOREIGN KEY (student_id) REFERENCES users(id)
-);

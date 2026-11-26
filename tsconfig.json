@@ -4,41 +4,13 @@
   "files": [],
   "references": [
     {
-      "path": "./apps/sample-e2e"
-    },
-    {
-      "path": "./apps/sample"
-    },
-    {
-      "path": "./apps/team1/frontend"
-    },
-    {
       "path": "./apps/team2/frontend"
-    },
-    {
-      "path": "./apps/team3/frontend"
     },
     {
       "path": "./apps/team2-education/team2-service"
     },
     {
       "path": "./apps/team2-education/team2-web"
-    },
-    {
-      "path": "./apps/team3-education/team3-service"
-    },
-    {
-      "path": "./apps/team3-education/team3-web"
-    },
-    { "path": "./apps/todo/todo-service" },
-    {
-      "path": "./apps/todo/todo-web"
-    },
-    {
-      "path": "./apps/team1-education/team1-service"
-    },
-    {
-      "path": "./apps/team1-education/team1-web"
     }
   ]
 }
